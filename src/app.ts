@@ -6,6 +6,7 @@ import session from "express-session";
 import { csrfMiddleware } from "./middlewares/csrf.js";
 import { adminMiddleware } from "./middlewares/admin.js";
 import { createRoutes } from "./routes/routes.js";
+import { getServerInfo } from "./services/server-info.js";
 
 export function createApp(db: Db, client: MongoClient): Express {
   const sessionSecret = process.env.SESSION_SECRET;
@@ -44,6 +45,16 @@ export function createApp(db: Db, client: MongoClient): Express {
   );
   app.use(adminMiddleware);
   app.use(csrfMiddleware);
+  app.use(async (req, res, next) => {
+    if (req.path === "/api/serverinfo") {
+      next();
+      return;
+    }
+
+    res.locals.serverInfo = await getServerInfo(db);
+    res.locals.siteName = res.locals.serverInfo.name;
+    next();
+  });
   app.use("/", createRoutes(db));
 
   return app;

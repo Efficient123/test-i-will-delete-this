@@ -1,7 +1,6 @@
 import { Router, type Request, type Response } from "express";
 import type { Db } from "mongodb";
 import {
-  getServerInfo,
   updateServerInfo,
   type ServerInfo,
 } from "../services/server-info.js";
@@ -24,7 +23,7 @@ export function createAdminServerInfoRoutes(db: Db): Router {
     "/admin/server-info",
     async (_req: Request, res: Response) => {
       res.render("admin/server-info-form", {
-        server: await getServerInfo(db),
+        server: res.locals.serverInfo,
         error: null,
       });
     }
