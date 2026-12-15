@@ -1,0 +1,23 @@
+<%- include("../partials/head", { title: "Admin sign in", bodyClass: "admin-page" }) %>
+<main class="login-layout">
+  <a class="brand login-brand" href="/">
+    <span class="brand-mark" aria-hidden="true">H</span>
+    <span class="brand-name">Happy Faced Guy <span>Server</span></span>
+  </a>
+  <section class="login-card">
+    <p class="eyebrow"><span class="eyebrow-mark"></span> Private area</p>
+    <h1>Good to have<br>you <span>back.</span></h1>
+    <p class="login-intro">Sign in to open the server admin panel.</p>
+    <% if (error) { %>
+      <p class="form-error" role="alert"><%= error %></p>
+    <% } %>
+    <form action="/auth/verify" method="post">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+      <label for="password">Admin password</label>
+      <input id="password" name="password" type="password" autocomplete="current-password" required>
+      <button class="button button-dark login-button" type="submit">Continue <span aria-hidden="true">→</span></button>
+    </form>
+    <a class="text-link login-back" href="/">← Back to the site</a>
+  </section>
+  <p class="login-aside">A quieter corner of<br>the same world.</p>
+</main>

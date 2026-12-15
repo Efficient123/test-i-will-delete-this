@@ -1,0 +1,11 @@
+<header class="site-header">
+  <a class="brand" href="/" aria-label="Happy Faced Guy server home">
+    <span class="brand-mark" aria-hidden="true">H</span>
+    <span class="brand-name">Happy Faced Guy <span>Server</span></span>
+  </a>
+  <nav class="site-nav" aria-label="Main navigation">
+    <a href="/wiki" <% if (activePage === "wiki") { %>aria-current="page"<% } %>>Wiki</a>
+    <a href="/serverinfo" <% if (activePage === "serverinfo") { %>aria-current="page"<% } %>>Server info</a>
+    <a class="nav-admin" href="/admin/login">Admin</a>
+  </nav>
+</header>

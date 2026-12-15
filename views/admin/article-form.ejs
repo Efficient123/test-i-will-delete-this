@@ -1,0 +1,43 @@
+<%- include("../partials/head", { title: isEditing ? "Edit article" : "New article", bodyClass: "admin-page" }) %>
+<div class="page-shell admin-shell">
+  <header class="site-header">
+    <a class="brand" href="/admin/panel">
+      <span class="brand-mark" aria-hidden="true">H</span>
+      <span class="brand-name">Happy Faced Guy <span>Admin</span></span>
+    </a>
+    <nav class="site-nav" aria-label="Admin navigation">
+      <a href="/admin/panel">Dashboard</a>
+      <a href="/wiki">View wiki</a>
+      <form class="nav-logout" action="/auth/logout" method="post">
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+        <button type="submit">Sign out</button>
+      </form>
+    </nav>
+  </header>
+
+  <main class="admin-form-main">
+    <a class="back-link" href="/admin/panel">← Back to dashboard</a>
+    <div class="form-heading">
+      <p class="eyebrow"><span class="eyebrow-mark"></span> Wiki editor</p>
+      <h1><%= isEditing ? "Tidy up your article." : "Start a new article." %></h1>
+      <p>Write clearly. Your article will be visible on the public wiki as soon as you save it.</p>
+    </div>
+
+    <form class="editor-form" action="<%= isEditing ? `/admin/articles/${articleId}/edit` : '/admin/articles' %>" method="post">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+      <% if (error) { %>
+        <p class="form-error" role="alert"><%= error %></p>
+      <% } %>
+      <label for="title">Article title</label>
+      <input id="title" name="title" type="text" maxlength="120" value="<%= article.title %>" required>
+      <label for="content">Article text</label>
+      <textarea id="content" name="content" rows="16" maxlength="50000" required><%= article.content %></textarea>
+      <p class="field-help">Plain text is supported. Line breaks are kept when readers view the article.</p>
+      <div class="form-actions">
+        <button class="button button-dark" type="submit"><%= isEditing ? "Save changes" : "Publish article" %> <span aria-hidden="true">→</span></button>
+        <a class="text-link" href="/admin/panel">Cancel</a>
+      </div>
+    </form>
+  </main>
+  <%- include("../partials/footer") %>
+</div>

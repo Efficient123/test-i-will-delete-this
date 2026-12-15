@@ -1,0 +1,11 @@
+<%- include("partials/head", { title: "Page not found", bodyClass: "public-page" }) %>
+<div class="page-shell">
+  <%- include("partials/header", { activePage: "wiki" }) %>
+  <main class="not-found-main">
+    <p class="eyebrow"><span class="eyebrow-mark"></span> 404 · Not found</p>
+    <h1>This page wandered<br><span>off the map.</span></h1>
+    <p>That article may have moved or been removed.</p>
+    <a class="button button-dark" href="/wiki">Back to the wiki <span aria-hidden="true">→</span></a>
+  </main>
+  <%- include("partials/footer") %>
+</div>

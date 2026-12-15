@@ -1,0 +1,18 @@
+<%- include("../partials/head", { title: article.title, bodyClass: "public-page" }) %>
+<div class="page-shell">
+  <%- include("../partials/header", { activePage: "wiki" }) %>
+
+  <main class="wiki-article-main">
+    <a class="back-link" href="/wiki">← All wiki articles</a>
+    <article>
+      <header class="wiki-article-heading">
+        <p class="eyebrow"><span class="eyebrow-mark"></span> Server wiki</p>
+        <h1><%= article.title %></h1>
+        <p class="article-date">Updated <%= article.updatedAt.toLocaleDateString("en", { dateStyle: "long" }) %></p>
+      </header>
+      <div class="wiki-article-body"><%= article.content %></div>
+    </article>
+  </main>
+
+  <%- include("../partials/footer") %>
+</div>

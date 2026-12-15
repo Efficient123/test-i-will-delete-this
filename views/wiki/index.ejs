@@ -1,0 +1,33 @@
+<%- include("../partials/head", { title: "Server wiki", bodyClass: "public-page" }) %>
+<div class="page-shell">
+  <%- include("../partials/header", { activePage: "wiki" }) %>
+
+  <main class="wiki-main">
+    <div class="page-heading">
+      <p class="eyebrow"><span class="eyebrow-mark"></span> The knowledge base</p>
+      <h1>Server <span>wiki.</span></h1>
+      <p>Guides, notes, and useful things to know about this world.</p>
+    </div>
+
+    <% if (articles.length === 0) { %>
+      <section class="wiki-empty">
+        <p class="eyebrow">Nothing here just yet</p>
+        <h2>The first page is still being written.</h2>
+        <p>Check back soon for server guides and community notes.</p>
+      </section>
+    <% } else { %>
+      <section class="wiki-grid" aria-label="Wiki articles">
+        <% articles.forEach((article) => { %>
+          <a class="wiki-card" href="/wiki/<%= encodeURIComponent(article.slug) %>">
+            <span class="wiki-card-meta">GUIDE <span aria-hidden="true">·</span> <%= article.updatedAt.toLocaleDateString("en", { dateStyle: "medium" }) %></span>
+            <h2><%= article.title %></h2>
+            <p><%= article.content.slice(0, 170) %><%= article.content.length > 170 ? "…" : "" %></p>
+            <span class="wiki-card-link">Read article <span aria-hidden="true">→</span></span>
+          </a>
+        <% }); %>
+      </section>
+    <% } %>
+  </main>
+
+  <%- include("../partials/footer") %>
+</div>
