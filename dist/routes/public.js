@@ -4,10 +4,10 @@ import { getServerInfo } from "../services/server-info.js";
 export function createPublicRoutes(db) {
     const router = Router();
     router.get("/", async (_req, res) => {
-        res.render("home", { server: await getServerInfo(db) });
+        res.render("home", { server: res.locals.serverInfo });
     });
     router.get("/serverinfo", async (_req, res) => {
-        res.render("serverinfo", { server: await getServerInfo(db) });
+        res.render("serverinfo", { server: res.locals.serverInfo });
     });
     router.get("/api/serverinfo", async (_req, res) => {
         res.json(await getServerInfo(db));

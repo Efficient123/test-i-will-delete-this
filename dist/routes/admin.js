@@ -3,7 +3,6 @@ import { Router } from "express";
 import { createAdminArticleRoutes } from "./admin-articles.js";
 import { createAdminServerInfoRoutes } from "./admin-server-info.js";
 import { listArticles } from "../services/articles.js";
-import { getServerInfo } from "../services/server-info.js";
 const notices = {
     "article-created": "Article published.",
     "article-updated": "Article changes saved.",
@@ -30,13 +29,10 @@ export function createAdminRoutes(db) {
     });
     router.get("/admin/panel", async (req, res) => {
         const notice = noticeForQuery(req.query.notice);
-        const [articles, server] = await Promise.all([
-            listArticles(db),
-            getServerInfo(db),
-        ]);
+        const articles = await listArticles(db);
         res.render("admin/panel", {
             articles,
-            server,
+            server: res.locals.serverInfo,
             notice,
         });
     });

@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { getServerInfo, updateServerInfo, } from "../services/server-info.js";
+import { updateServerInfo, } from "../services/server-info.js";
 import { validateServerInfo } from "../services/validation.js";
 function formValues(body) {
     return {
@@ -13,7 +13,7 @@ export function createAdminServerInfoRoutes(db) {
     const router = Router();
     router.get("/admin/server-info", async (_req, res) => {
         res.render("admin/server-info-form", {
-            server: await getServerInfo(db),
+            server: res.locals.serverInfo,
             error: null,
         });
     });
